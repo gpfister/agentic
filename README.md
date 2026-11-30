@@ -7,6 +7,7 @@ Workspace coordinator for developing and maintaining **Google Antigravity** plug
 | Project | Type | Description |
 | :--- | :--- | :--- |
 | **`agentic-coding-plugin/`** | Antigravity Plugin | Structured 7-stage software development companion (`@coding`), operating as a Dual-Mode Orchestrator with Multi-Hop Relay, Anti-Direct-Coding Guardrails, clean code reviews, local deployment verification, complete post-merge branch cleanup and remote tracking pruning, and after-each-phase documentation maintenance. |
+| **`agentic-design-plugin/`** | Antigravity Plugin | Autonomous UI/UX design companion (`@coding-design`) with first-class **PenPot** and **Sketch** MCP support, semantic versioning, component/symbol reuse, and `design-spec.md` synthesis. |
 | **`agentic-issue-investigation-plugin/`** | Antigravity Plugin | Autonomous multi-repository issue investigation and root cause diagnosis plugin (`@coding-investigate`). |
 | **`agentic-obsidian/`** | Obsidian Vault | Centralized documentation hub containing session transcripts, architecture guidelines, and plugin docs. |
 | **`agentic-project-documenting-plugin/`** | Antigravity Plugin | Autonomous documentation and knowledge curation companion (`@coding-document`) for Obsidian vaults. |
@@ -85,11 +86,11 @@ To preserve interactive human-in-the-loop oversight without timing out, the work
 3. **Reactive Wakeup via `[QUESTION_RELAY_RESPONSE]`**: The parent orchestrator packages the user's choice into `[QUESTION_RELAY_RESPONSE]` and sends it back to the subagent via `send_message`, reactively resuming worker execution.
 4. **Agent Tiering & Tool Permissions**:
    - **Pure Subagents** (`@coding-clarify`, `@coding-deploy`, `@coding-review`, `@coding-merge`): Exclusively run under `@coding`, omit `ask_question` from tools, and always relay inquiries via `send_message`.
-   - **Dual-Mode Orchestrators & Agents** (`@coding`, `@coding-investigate`, `/project-grooming`, `@coding-monitor`, `@coding-research`): Dynamically detect caller ID; relay through the parent orchestrator via multi-hop when delegated, or call `ask_question` directly when invoked standalone in root session turns.
+   - **Dual-Mode Orchestrators & Agents** (`@coding`, `@coding-design`, `@coding-investigate`, `/project-grooming`, `@coding-monitor`, `@coding-research`): Dynamically detect caller ID; relay through the parent orchestrator via multi-hop when delegated, or call `ask_question` directly when invoked standalone in root session turns.
 
 ### Artifact Approval Relay Protocol (Subagent Artifact Gates)
 
-Similar to user inquiries, background worker subagents authoring interactive milestone artifacts (`specification.md`, `plan.md`, `issue-assessment.md`, `Project_Request_Grooming.md`, `research-report.md`) face the rigid **60-second execution timeout** if they invoke `write_file(RequestFeedback=True)`.
+Similar to user inquiries, background worker subagents authoring interactive milestone artifacts (`specification.md`, `design-spec.md`, `plan.md`, `issue-assessment.md`, `Project_Request_Grooming.md`, `research-report.md`) face the rigid **60-second execution timeout** if they invoke `write_file(RequestFeedback=True)`.
 
 The workspace mandates the **Artifact Approval Relay Protocol** formalized in [ADR-006](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-obsidian/architecture/adr-006-artifact-approval-relay-protocol.md):
 1. **Authoring to Disk**: Background subagents write artifacts directly to disk without feedback metadata (`RequestFeedback=False` or omitted).
