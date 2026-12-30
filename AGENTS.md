@@ -17,6 +17,12 @@ agentic/
 ├── scripts/                  # Workspace management and sync automation
 │   ├── sync_sessions.py      # Session transcript -> Obsidian vault exporter
 │   └── worktree.py           # Parallel session worktree manager
+├── agentic-coding/           # Git Sub-repo: Consolidated coding, documenting & grooming plugin
+│   ├── plugin.json           # Plugin manifest
+│   ├── rules/AGENTS.md       # Consolidated plugin-scoped agent rules & guidelines
+│   ├── skills/               # Reusable progressive-disclosure skills
+│   ├── agents/               # Subagent definitions (@coding*, @coding-document, @coding-groom)
+│   └── README.md
 ├── agentic-coding-plugin/    # Git Sub-repo: Antigravity coding companion plugin
 │   ├── plugin.json           # Plugin manifest
 │   ├── rules/AGENTS.md       # Plugin-scoped agent rules & guidelines
@@ -97,6 +103,7 @@ All plugins within this ecosystem must adhere to the Antigravity Customization S
 
 ### 2.3 Plugin Ecosystem Catalog
 The workspace currently hosts the following specialized plugins (all subagent handles start with `@coding`):
+- **`agentic-coding`**: Consolidated Antigravity software engineering, Obsidian vault documentation, and project grooming plugin unifying `agentic-coding-plugin`, `agentic-project-documenting-plugin`, and `agentic-project-grooming-plugin` (`@coding`, `@coding-clarify`, `@coding-specify`, `@coding-plan`, `@coding-develop`, `@coding-deploy`, `@coding-review`, `@coding-merge`, `@coding-document`, `@coding-groom` / `/project-grooming`).
 - **`agentic-coding-plugin`**: Structured full-lifecycle software development companion (`@coding`), operating as a Dual-Mode Orchestrator (standalone root or delegated subagent) coordinating 7-stage delivery workflows (`@coding-clarify`, `@coding-specify`, `@coding-plan`, `@coding-develop`, `@coding-deploy`, `@coding-review`, `@coding-merge`) with clean code reviews, Multi-Hop Question and Artifact Approval Relay Protocol routing, hard anti-direct-coding guardrails (exclusive `@coding-develop` code-change authority: `edit_file` is declared only on `@coding-develop`, while all other agents restrict `write_file` to session artifacts and `run_command` to non-mutating commands), isolated `.worktrees/<slug>` development (`@coding-develop` creates/edits in `.worktrees/<slug>` keeping the primary repo on `main`/`master`; `@coding-deploy` and `@coding-review` target `worktree_path`; `@coding-merge` merges and cleans up via `git worktree remove` & `git worktree prune`), pre-clarified fast-path routing, remote PR creation with Question Relay waiting gates, post-merge base synchronization, complete branch cleanup (local and remote), and remote tracking reference pruning (`@coding-merge`), and documentation maintenance via `@coding-document` (after plan approval, before merging, and at the end of the lifecycle).
 - **`agentic-design-plugin`**: Autonomous UI/UX design companion (`@coding-design`) supporting both **PenPot** and **Sketch** as first-class MCP-backed backends, operating as a Dual-Mode Agent (standalone root or delegated subagent under `@coding`) for PenPot and Sketch design inspection, component/symbol/token extraction, and wireframe/design authoring via `mcp_config.json` (plus external/local-only fallbacks), synthesizing approved `design-spec.md` artifacts via Dual-Mode Question & Artifact Approval Relay Protocols (no `edit_file` or `run_command`, `write_file` restricted to `design-spec.md`, local resource sync targets `DESIGN.md`, `assets/`, `docs/design/<resource>.penpot`, and `docs/design/<resource>.sketch` delegated to `@coding-develop`), optional `@coding` implementation handoff, and archival via `@coding-document`.
 - **`agentic-issue-investigation-plugin`**: Autonomous multi-repository issue investigation and root-cause diagnosis subagent (`@coding-investigate`) with evidence-based verification, interactive approval gates, resolution handoff to `@coding` (respecting exclusive `@coding-develop` code-change authority; no `edit_file`, read-only `run_command`, `write_file` restricted to `issue-assessment.md`), and archival via `@coding-document`.
