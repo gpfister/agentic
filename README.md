@@ -6,6 +6,7 @@ Workspace coordinator for developing and maintaining **Google Antigravity** plug
 
 | Project | Type | Description |
 | :--- | :--- | :--- |
+| **`agentic-coding/`** | Antigravity Plugin | Consolidated software engineering, Obsidian vault documentation, and project grooming plugin (`@coding`, `@coding-document`, `@coding-groom` / `/project-grooming`), unifying `agentic-coding-plugin`, `agentic-project-documenting-plugin`, and `agentic-project-grooming-plugin`. |
 | **`agentic-coding-plugin/`** | Antigravity Plugin | Structured 7-stage software development companion (`@coding`), operating as a Dual-Mode Orchestrator with Multi-Hop Relay, Anti-Direct-Coding Guardrails, clean code reviews, local deployment verification, complete post-merge branch cleanup and remote tracking pruning, and after-each-phase documentation maintenance. |
 | **`agentic-design-plugin/`** | Antigravity Plugin | Autonomous UI/UX design companion (`@coding-design`) with first-class **PenPot** and **Sketch** MCP support, semantic versioning, component/symbol reuse, and `design-spec.md` synthesis. |
 | **`agentic-issue-investigation-plugin/`** | Antigravity Plugin | Autonomous multi-repository issue investigation and root cause diagnosis plugin (`@coding-investigate`). |

@@ -33,6 +33,7 @@ log/
 *.log
 
 # Sub-repositories
+/agentic-coding/
 /agentic-coding-plugin/
 /agentic-design-plugin/
 /agentic-issue-investigation-plugin/
